@@ -1,0 +1,37 @@
+## How to update EVERYTHING
+`sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade -y`
+
+## iStat Server
+https://bjango.com/istatserver/
+
+Required packages:
+
+`sudo apt-get install g++`
+
+`sudo apt-get install autoconf`
+
+`sudo apt-get install libxml2-dev`
+
+`sudo apt-get install libssl-dev`
+
+`sudo apt-get install libsqlite3-dev`
+
+Optional packages:
+
+`sudo apt-get install libsensors4-dev`
+
+`sudo apt-get install libavahi-common-dev`
+
+`sudo apt-get install libavahi-client-dev`
+
+Run:
+
+`sudo istatserver -d`
+
+***
+
+## Various
+
+`sudo systemctl enable vncserver-x11-serviced.service `
+
+`sudo apt-get install ntfs-3g exfat-fuse pydf apt-transport-https alacarte pinta gparted tor tree ace arj krusader mc lhasa p7zip p7zip-full synaptic tar unrar-free unace unzip vlc zip leafpad terminator qmmp`
