@@ -1,1 +1,1 @@
-My ever growing guide on the most effective uses for a headless Raspberry Pi
+My ever-growing guide on the most effective uses for a headless Raspberry Pi
