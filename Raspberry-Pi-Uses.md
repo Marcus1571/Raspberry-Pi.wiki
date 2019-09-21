@@ -31,3 +31,18 @@ https://pi-hole.net/
 https://github.com/pi-hole/pi-hole/#one-step-automated-install
 
 `curl -sSL https://install.pi-hole.net | bash`
+
+Go here for updated lists: https://discourse.pi-hole.net/t/update-the-best-blocking-lists-for-the-pi-hole-alternative-dns-servers-2019/13620
+
+***
+
+## IPFS (InterPlanetary File System)
+https://ipfs.io/
+
+What is IPFS: https://docs.ipfs.io/introduction/overview/
+
+How IPFS Works (Overview): https://ipfs.io/#how
+
+How IPFS Works: https://docs.ipfs.io/introduction/how-ipfs-works
+
+Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/
