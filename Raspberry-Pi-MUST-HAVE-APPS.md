@@ -1,4 +1,9 @@
 ## How to update EVERYTHING
+### New way
+`sudo apt update && sudo apt upgrade && sudo apt full-upgrade`
+
+
+### Old way
 `sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade -y`
 
 ## iStat Server
