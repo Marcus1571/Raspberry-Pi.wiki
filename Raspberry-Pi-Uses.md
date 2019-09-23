@@ -13,10 +13,7 @@ The list of commands to type in the terminal in succession to connect:
 8. `cd ovpn_tcp` - For TCP or  `cd ovpn_udp` - For UDP
 9. `sudo openvpn the.name.of.the.server.suggested.to.you.at.our.server.recommender.udp.ovpn`
 
-`curl ifconfig.co`
-
-or
-
+### To check OpenVPN status
 `sudo systemctl status openvpn`
 
 ### PiVPN
@@ -24,6 +21,10 @@ or
 http://www.pivpn.io/
 
 ### Check public IP address via Bash
+
+`curl ifconfig.co`
+
+or
 
 `host myip.opendns.com resolver1.opendns.com`
 
