@@ -20,6 +20,8 @@ The list of commands to type in the terminal in succession to connect:
 
 http://www.pivpn.io/
 
+https://www.comparitech.com/blog/vpn-privacy/raspberry-pi-vpn/
+
 ### Check public IP address via Bash
 
 `curl ifconfig.co`
