@@ -1,7 +1,7 @@
 This page lists all the uses I found practical for the Raspberry Pi, they are all intended to be headless and 24/7:
 
-## NordVPN on a Raspberry PI
-
+## VPN on a Raspberry PI
+### NordVPN
 The list of commands to type in the terminal in succession to connect:
 1. `sudo apt-get install openvpn`
 2. `cd /etc/openvpn`
@@ -14,6 +14,12 @@ The list of commands to type in the terminal in succession to connect:
 9. `sudo openvpn the.name.of.the.server.suggested.to.you.at.our.server.recommender.udp.ovpn`
 
 `sudo systemctl status openvpn`
+
+### PiVPN
+
+http://www.pivpn.io/
+
+### Check public IP address via Bash
 
 `host myip.opendns.com resolver1.opendns.com`
 
