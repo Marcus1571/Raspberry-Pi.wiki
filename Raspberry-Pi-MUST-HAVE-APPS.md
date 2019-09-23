@@ -6,6 +6,8 @@
 ### Old way
 `sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade -y`
 
+https://itsfoss.com/apt-vs-apt-get-difference/
+
 ## iStat Server
 https://bjango.com/istatserver/
 
