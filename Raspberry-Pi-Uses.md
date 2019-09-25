@@ -59,3 +59,10 @@ How IPFS Works (Overview): https://ipfs.io/#how
 How IPFS Works: https://docs.ipfs.io/introduction/how-ipfs-works
 
 Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/
+
+***
+
+## ownCloud
+https://owncloud.org/
+
+https://pimylifeup.com/raspberry-pi-owncloud/ [Installation] (UPDATED to Buster)
