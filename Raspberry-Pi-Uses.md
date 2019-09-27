@@ -4,11 +4,11 @@ This page lists all the uses I found practical for the Raspberry Pi, they are al
 ### NordVPN
 #### NordVPN Initial Installation
 The list of commands to type in the terminal in succession to connect:
-1. `sudo apt-get install openvpn`
+1. `sudo apt install openvpn`
 2. `cd /etc/openvpn`
 3. `sudo wget https://downloads.nordcdn.com/configs/archives/servers/ovpn.zip`
-4. `sudo apt-get install ca-certificates`
-5. `sudo apt-get install unzip`
+4. `sudo apt install ca-certificates`
+5. `sudo apt install unzip`
 6. `sudo unzip ovpn.zip`
 7. `sudo rm ovpn.zip`
 8. `cd ovpn_tcp` - For TCP or  `cd ovpn_udp` - For UDP
@@ -76,7 +76,7 @@ or
 
 ## Transmission Torrent Client
 
-`sudo apt-get install transmission`
+`sudo apt install transmission`
 
 ***
 
