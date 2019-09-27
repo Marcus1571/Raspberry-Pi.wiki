@@ -2,6 +2,7 @@ This page lists all the uses I found practical for the Raspberry Pi, they are al
 
 ## VPN on a Raspberry PI
 ### NordVPN
+#### NordVPN Initial Installation
 The list of commands to type in the terminal in succession to connect:
 1. `sudo apt-get install openvpn`
 2. `cd /etc/openvpn`
@@ -11,9 +12,16 @@ The list of commands to type in the terminal in succession to connect:
 6. `sudo unzip ovpn.zip`
 7. `sudo rm ovpn.zip`
 8. `cd ovpn_tcp` - For TCP or  `cd ovpn_udp` - For UDP
-9. `sudo openvpn the.name.of.the.server.suggested.to.you.at.our.server.recommender.udp.ovpn`
+9. Use the following website to find the best server for you: https://nordvpn.com/servers/tools/
+10. Test the public IP address before connecting: `curl ifconfig.co´
+11. In this example we use a Spanish server with TCP: `sudo openvpn /etc/openvpn/ovpn_tcp/es79.nordvpn.com.tcp.ovpn`
+12. Open a new terminal window and test the public IP address now that you are connected: `curl ifconfig.co´
+13. To stop the VPN, go back to the first terminal window and press CTRL + C
 
-### To check OpenVPN status
+#### Setting up NordVPN to start as a service at the boot
+
+
+### To check OpenVPN service status
 `sudo systemctl status openvpn`
 
 ### PiVPN
