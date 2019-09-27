@@ -74,12 +74,11 @@ In this case the valid user is the user called “pi”. To let Samba know that 
 3. on the bottom choose **Sign in without Microsoft Account (not recommended)**
 4. click on **Local account**
 5. Fill this out:
-
+```
 User name: pi
-
 Password: [the one you set up before]
-
 Hint: whatever you want
+```
 
 6. Click **Next** and then **Finish**
 7. Select the user (pi) from the list and click on **Properties**
