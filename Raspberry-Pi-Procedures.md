@@ -45,25 +45,19 @@ Real Time "1sec" CPU TEMP: `watch -n1 vcgencmd measure_temp`
 
 4. Create the folder using `mkdir`
 5. `sudo nano /etc/samba/smb.conf`
-6. Scroll to the bottom of the file and add the following block of text (no line spacing):
+6. Scroll to the bottom of the file and add the following block of text:
 
-`[PiShare]`
-
- `comment=Raspberry Pi Share`
-
- `path=/the_folder_you_have_created_and_intend_to_share`
-
- `browseable=Yes`
-
- `writeable=Yes`
-
- `only guest=no`
-
- `create mask=0777`
-
- `directory mask=0777`
-
- `public=no`
+```
+[PiShare]
+comment=Raspberry Pi Share
+path=/the_folder_you_have_created_and_intend_to_share
+browseable=Yes
+writeable=Yes
+only guest=no
+create mask=0777
+directory mask=0777
+public=no
+```
 
 7. Notice how we tell Samba that public access is not allowed via “public=no” – this means that anyone wanting to access the shared folder must login with a valid user.
 
