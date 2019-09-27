@@ -13,12 +13,32 @@ The list of commands to type in the terminal in succession to connect:
 7. `sudo rm ovpn.zip`
 8. `cd ovpn_tcp` - For TCP or  `cd ovpn_udp` - For UDP
 9. Use the following website to find the best server for you: https://nordvpn.com/servers/tools/
-10. Test the public IP address before connecting: `curl ifconfig.co´
+10. Test the public IP address before connecting: `curl ifconfig.co`
 11. In this example we use a Spanish server with TCP: `sudo openvpn /etc/openvpn/ovpn_tcp/es79.nordvpn.com.tcp.ovpn`
-12. Open a new terminal window and test the public IP address now that you are connected: `curl ifconfig.co´
-13. To stop the VPN, go back to the first terminal window and press CTRL + C
+12. Open a new terminal window and test the public IP address now that you are connected: `curl ifconfig.co`
+13. To stop the VPN, go back to the first terminal window and press **CTRL + C**
 
 #### Setting up NordVPN to start as a service at the boot
+1. First, we will need to save our username and password in a file: `sudo nano /etc/openvpn/auth.txt`
+2. In this file, add your username and password, both on separate lines:
+
+`username`
+
+`password`
+
+3. Save and exit by pressing **CTRL + X**, then **Y** and lastly **ENTER**.
+4. Copy the ovpn file you wish to use at startup, simplify its name as well. For example:
+
+`sudo cp /etc/openvpn/ovpn_tcp/es79.nordvpn.com.tcp.ovpn /etc/openvpn/es79.conf`
+
+5. Now let’s edit this new file:
+
+`sudo nano /etc/openvpn/es79.conf`
+
+6. In here you will need to edit one line. 
+Find: `auth-user-pass` Replace with: `auth-user-pass auth.txt`
+
+7. 
 
 
 ### To check OpenVPN service status
