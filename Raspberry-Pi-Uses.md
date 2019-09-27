@@ -35,20 +35,34 @@ The list of commands to type in the terminal in succession to connect:
 
 `sudo nano /etc/openvpn/es79.conf`
 
-6. In here you will need to edit one line. 
+6. In here you will need to edit one line.
+
 Find: `auth-user-pass` Replace with: `auth-user-pass auth.txt`
 
-7. 
+7. Save and exit by pressing **CTRL + X**, then **Y** and lastly **ENTER**.
+8. Lastly, we need to setup OpenVPN to autostart and to use our file. 
+Enter the following line to edit our config: `sudo nano /etc/default/openvpn`
 
+Find: `#AUTOSTART="all"`
 
-### To check OpenVPN service status
+Add above it: `AUTOSTART="es79"`
+
+(Replace _es79_ with the file name that we just created)
+
+9. Save and exit by pressing **CTRL + X**, then **Y** and lastly **ENTER**.
+10. Reboot and the Pi by entering the following command: `sudo reboot`
+11. Now test for IP leaks with either https://dnsleaktest.com/ or https://ipleak.net/
+
+#### To check OpenVPN service status
 `sudo systemctl status openvpn`
+
 
 ### PiVPN
 
 http://www.pivpn.io/
 
 https://www.comparitech.com/blog/vpn-privacy/raspberry-pi-vpn/
+
 
 ### Check public IP address via Bash
 
