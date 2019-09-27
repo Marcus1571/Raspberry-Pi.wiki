@@ -33,9 +33,64 @@ Real Time "1sec" CPU TEMP: `watch -n1 vcgencmd measure_temp`
 
 ## How to share a folder with a Windows computer from a Raspberry Pi
 
-https://raspberrypihq.com/how-to-share-a-folder-with-a-windows-computer-from-a-raspberry-pi/
+### Raspberry Pi Part
 
-NETPLWIZ
+1. Install SAMBA: `sudo apt install samba samba-common-bin`
+2. `sudo nano /etc/samba/smb.conf`
+3. Below the workgroup line add one for _WINS_:
+
+`workgroup = WORKGROUP`
+
+`wins support = yes`
+
+4. Create the folder using `mkdir`
+5. `sudo nano /etc/samba/smb.conf`
+6. Scroll to the bottom of the file and add the following block of text (no line spacing):
+
+`[PiShare]`
+
+ `comment=Raspberry Pi Share`
+
+ `path=/the_folder_you_have_created_and_intend_to_share`
+
+ `browseable=Yes`
+
+ `writeable=Yes`
+
+ `only guest=no`
+
+ `create mask=0777`
+
+ `directory mask=0777`
+
+ `public=no`
+
+7. Notice how we tell Samba that public access is not allowed via “public=no” – this means that anyone wanting to access the shared folder must login with a valid user.
+
+In this case the valid user is the user called “pi”. To let Samba know that “pi” is a network user run the command:
+
+`sudo smbpasswd -a pi`
+
+0. The procedure is explained here: https://raspberrypihq.com/how-to-share-a-folder-with-a-windows-computer-from-a-raspberry-pi/
+
+### Windows Part
+
+1. launch the command `netplwiz`
+2. click on **Add...**
+3. on the bottom choose **Sign in without Microsoft Account (not recommended)**
+4. click on **Local account**
+5. Fill this out:
+
+User name: pi
+
+Password: [the one you set up before]
+
+Hint: whatever you want
+
+6. Click **Next** and then **Finish**
+7. Select the user (pi) from the list and click on **Properties**
+8. Go to the tab called **Group Membership** and select **Other**
+9. from the drop-down menu choose **Distributed COM Users**
 
 ***
 
