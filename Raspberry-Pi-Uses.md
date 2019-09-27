@@ -21,10 +21,10 @@ The list of commands to type in the terminal in succession to connect:
 #### Setting up NordVPN to start as a service at the boot
 1. First, we will need to save our username and password in a file: `sudo nano /etc/openvpn/auth.txt`
 2. In this file, add your username and password, both on separate lines:
-
-`username`
-
-`password`
+```
+username
+password
+```
 
 3. Save and exit by pressing **CTRL + X**, then **Y** and lastly **ENTER**.
 4. Copy the ovpn file you wish to use at startup, simplify its name as well. For example:
