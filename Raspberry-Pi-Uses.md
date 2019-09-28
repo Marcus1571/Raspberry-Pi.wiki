@@ -92,7 +92,8 @@ Go here for updated lists: https://discourse.pi-hole.net/t/update-the-best-block
 ***
 
 ## IPFS (InterPlanetary File System)
-https://ipfs.io/
+### Overview
+https://ipfs.io
 
 What is IPFS: https://docs.ipfs.io/introduction/overview/
 
@@ -100,7 +101,57 @@ How IPFS Works (Overview): https://ipfs.io/#how
 
 How IPFS Works: https://docs.ipfs.io/introduction/how-ipfs-works
 
-Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/
+### Installation
+#### Table Setting
+`sudo apt install golang`
+
+Once those downloads finish, you'll need to set your GOPATH. In my setup, I created a "go" directory in my $HOME directory (aka ~/) and set that as my GOPATH:
+
+```
+cd ~/
+mkdir go
+echo 'export GOPATH=$HOME/go' >> ~/.profile
+echo 'PATH="$HOME/go/bin:$PATH"' >> ~/.profile
+source ~/.profile
+```
+
+Finally, you'll want to make sure you have Git installed on your system as well:
+
+`sudo apt install git`
+
+You should do a quick check on Go and Git with:
+
+```
+go version
+git version
+```
+
+If they both return some output with version detail, then you're golden.
+
+At this point, you should be all set with the pre-requisite installs. Let's get onto the good stuff.
+
+#### Installing IPFS
+To install IPFS, I actually don't recommend using their documentation. RPIs are ARM devices (as of this writing) and there's potential for wonky interactions. The cleanest solution I've found is the ipfs-rpi repo created by claudiobizzotto.
+
+Start by cloning the repo and changing into the directory:
+
+```
+cd ~/
+git clone https://github.com/claudiobizzotto/ipfs-rpi.git
+cd ipfs-rpi
+```
+
+Now you can use the install script in the directory to install IPFS:
+
+`./install`
+
+After running through the installation, you can check whether IPFS installed correctly with:
+
+`ipfs version`
+
+The entire procedure, plus the one for IPFS-Cluster is here:
+
+_Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/_
 
 ***
 
