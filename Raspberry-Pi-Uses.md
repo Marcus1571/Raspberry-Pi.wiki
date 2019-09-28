@@ -155,7 +155,20 @@ _Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-
 
 ***
 
-## ownCloud (WILL BREAK PI-HOLE !!!)
-https://owncloud.org/
+## Setting up SFTP access via SSH
+SFTP stands for (SSH File Transfer Protocol, also known as Secure File Transfer Protocol). Basically instead of accessing the files in your Raspberry Pi via FTP, you do it via the FTP protocol inside an SSH shell = faster and safer!
 
-https://pimylifeup.com/raspberry-pi-owncloud/ [Installation] (UPDATED to Buster)
+First step is to enable SSH access in your Raspberry Pi:
+
+1. Open the terminal
+2. type: `sudo raspi-config`
+3. go to **Advanced Options -> SSH**
+4. choose **ENABLE**
+
+To connect from your other computer, use an FTP client like Filezilla: https://filezilla-project.org/download.php
+and set a new connection, put the local IP address and the Raspberry Pi username and password. Remember that contrary to FTP that uses Port 21, SSH uses Port 22.
+Furthermore, if you want to access your Raspberry Pi from outside your LAN, you'll have to set up a Port Forwarding on your router for Port 22.
+
+If you are using Total Commander to connect: you must install this plugin --> http://www.totalcommander.ch/win/fs/sftpplug.zip
+
+As well as clicking on **Network Neighborhood** and **Secure FTP**. Further instructions are there in a text file.
