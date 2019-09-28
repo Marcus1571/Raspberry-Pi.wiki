@@ -14,9 +14,13 @@ Real Time "1sec" CPU TEMP: `watch -n1 vcgencmd measure_temp`
 ***
 
 ## IP Address
-
+### External IP
 `curl ifconfig.co`
 
+### Local IP
+`hostname -I`
+
+### More External IP commands
 `dig +short myip.opendns.com @resolver1.opendns.com`
 
 `dig TXT +short o-o.myaddr.l.google.com @ns1.google.com`
