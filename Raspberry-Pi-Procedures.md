@@ -102,7 +102,7 @@ https://kwilson.io/blog/format-a-linux-disk-as-ext4-from-the-command-line/#comme
 ### Global Status
 
 `
-alias status="echo && sudo systemctl status openvpn && echo && pihole status && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l"
+alias status="echo && uptime && echo && sudo systemctl status openvpn && echo && pihole status && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l"
 `
 
 ### Total Update
