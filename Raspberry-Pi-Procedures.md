@@ -106,4 +106,4 @@ alias status="echo && sudo systemctl status openvpn && echo && pihole status && 
 `
 
 ### Total Update
-`alias upd='sudo apt update && echo && sudo apt upgrade && echo && sudo apt full-upgrade'`
+`alias upd="sudo apt update && echo && sudo apt upgrade && echo && sudo apt full-upgrade"`
