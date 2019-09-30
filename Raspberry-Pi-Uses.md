@@ -87,7 +87,9 @@ https://github.com/pi-hole/pi-hole/#one-step-automated-install
 
 `curl -sSL https://install.pi-hole.net | bash`
 
-Go here for updated lists: https://discourse.pi-hole.net/t/update-the-best-blocking-lists-for-the-pi-hole-alternative-dns-servers-2019/13620
+Go here for updated lists: https://www.reddit.com/r/pihole/comments/bppug1/introducing_the/
+The blocklist in the above article is this one:
+`https://dbl.oisd.nl`
 
 ***
 
