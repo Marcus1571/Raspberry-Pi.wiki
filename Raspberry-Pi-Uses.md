@@ -152,6 +152,11 @@ After running through the installation, you can check whether IPFS installed cor
 
 `ipfs version`
 
+
+The entire procedure, plus the one for IPFS-Cluster is here:
+
+_Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/_
+
 #### Instaling IPFS-Update
 To install run this in bash: `go get -u github.com/ipfs/ipfs-update`
 
@@ -160,10 +165,6 @@ To verify what version of ipfs-update is installed: `ipfs update -v`
 To check for available versions of ipfs: `ipfs-update versions`
 
 To install any given version of ipfs: `ipfs-update install [nameoftheversion]`
-
-The entire procedure, plus the one for IPFS-Cluster is here:
-
-_Installing IPFS & IPFS-Cluster on Raspberry Pi: https://aadhi.rocks/installing-ipfs-ipfs-cluster-on-raspberry-pi/_
 
 ***
 
