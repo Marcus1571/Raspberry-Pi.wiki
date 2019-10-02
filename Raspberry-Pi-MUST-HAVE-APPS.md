@@ -41,4 +41,4 @@ Run:
 
 `sudo systemctl enable vncserver-x11-serviced.service `
 
-`sudo apt-get install ntfs-3g exfat-fuse pydf apt-transport-https alacarte pinta gparted tor tree ace arj krusader mc lhasa sl p7zip p7zip-full synaptic tar unrar-free unace unzip vlc zip leafpad terminator qmmp open screen byobu ccze screenie iselect krename kdiff3 kompare khelpcenter xxdiff thunderbird calendar-google-provider aircrack-ng bleachbit gnome-games gnome-cards-data rpm kget nmap liblinear-tools liblinear-dev ncat ndiff zenmap`
+`sudo apt-get install ntfs-3g exfat-fuse pydf apt-transport-https alacarte pinta gparted tor tree ace arj krusader mc lhasa sl p7zip p7zip-full synaptic tar unrar-free unace unzip vlc zip leafpad terminator qmmp open screen byobu ccze screenie iselect krename kdiff3 kompare khelpcenter xxdiff thunderbird calendar-google-provider aircrack-ng bleachbit gnome-games gnome-cards-data rpm kget nmap liblinear-tools liblinear-dev ncat ndiff zenmap espeak`
