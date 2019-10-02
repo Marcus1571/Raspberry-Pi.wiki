@@ -99,7 +99,7 @@ https://kwilson.io/blog/format-a-linux-disk-as-ext4-from-the-command-line/#comme
 
 ## Alias I like
 
-To add an alias the command is simple: `alias [name-of-the-alias]="[commands-you-want-to-wrap-in-an-alias]"`
+To add an alias the command is simple: `alias [name-of-the-alias]='[commands-you-want-to-wrap-in-an-alias]'`
 
 However, by doing so you'll lose it after a reboot.
 The alternative is to append such alias to the file `~/.bashrc`
@@ -108,13 +108,13 @@ This is the basic command: `echo "alias hello='echo hello'" >> ~/.bashrc`
 
 This way they will be loaded at the boot, the only downside is that in case you need to modify it, you'll need to edit the `~/.bashrc` and go to the bottom of it. To do so you can easily use: `sudo nano ~/.bashrc`, when you're done, use **CTRL X** and type **Y**.
 
-Another consideration is that, you might as well open `~/.bashrc` and add a new alias at the bottom yourself; just remember that it won't be active until reboot. If you need it right away cos you cannot reboot, after appending it. Also use the command: `alias [name-of-the-alias]="[commands-you-want-to-wrap-in-an-alias]"`
+Another consideration is that, you might as well open `~/.bashrc` and add a new alias at the bottom yourself; just remember that it won't be active until reboot. If you need it right away cos you cannot reboot, after appending it. Also use the command: `alias [name-of-the-alias]='[commands-you-want-to-wrap-in-an-alias]'`
 
 ### Global Status
 
 `
-alias status="echo && cat /proc/version && echo && uptime && echo && sudo systemctl status openvpn && echo && pihole status && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l && echo && lsusb"
+alias status='echo && cat /proc/version && echo && uptime && echo && sudo systemctl status openvpn && echo && pihole status && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l && echo && lsusb'
 `
 
 ### Total Update
-`alias upd="sudo apt update && echo && sudo apt upgrade && echo && sudo apt full-upgrade"`
+`alias upd='sudo apt update && echo && sudo apt upgrade && echo && sudo apt full-upgrade'`
