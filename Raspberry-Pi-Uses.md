@@ -74,9 +74,84 @@ or
 
 ***
 
-## Transmission Torrent Client
+## Torrents
+
+### Transmission Torrent Client
 
 `sudo apt install transmission`
+
+### Deluge Torrent Client
+
+`sudo apt install deluged deluge-web deluge-console python-mako libtorrent-rasterbar-dbg python-attr-doc python-beaker python-mako-doc python-twisted-bin-dbg python-glade2 python-pampy python-wxgtk3.0`
+
+`deluged`
+
+`sudo pkill -i deluged`
+
+`echo "<USERNAME>:<PASSWORD>:10" >> ~/.config/deluge/auth`
+
+This one might not work, don't worry and carry on:
+
+`deluge-console "config -s allow_remote True"`
+
+```
+deluged
+deluge-web
+```
+
+Run the web interface:
+
+`http://<IPADDRESS>:8112`
+
+The web interface password by default is “deluge“
+
+`sudo nano /etc/systemd/system/deluged.service`
+
+```
+[Unit]
+Description=Deluge Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+UMask=007
+ExecStart=/usr/bin/deluged -d
+Restart=on-failure
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target
+```
+
+CTRL + X then Y followed by ENTER
+
+`sudo systemctl enable deluged.service`
+
+`sudo nano /etc/systemd/system/deluge-web.service`
+
+```
+[Unit]
+Description=Deluge Web Interface
+After=network-online.target deluged.service
+Wants=deluged.service
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+UMask=027
+ExecStart=/usr/bin/deluge-web
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`sudo systemctl enable deluge-web.service`
+
+The entire procedure can be found more in details here: https://pimylifeup.com/raspberry-pi-deluge/
 
 ***
 
