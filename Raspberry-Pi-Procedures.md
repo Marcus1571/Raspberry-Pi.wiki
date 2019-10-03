@@ -106,7 +106,9 @@ The alternative is to append such alias to the file `~/.bashrc`
 
 This is the basic command: `echo "alias hello='echo hello'" >> ~/.bashrc`
 
-This way they will be loaded at the boot, the only downside is that in case you need to modify it, you'll need to edit the `~/.bashrc` and go to the bottom of it. To do so you can easily use: `sudo nano ~/.bashrc`, when you're done, use **CTRL X** and type **Y**.
+This way they will be loaded at the boot, the only downside is that in case you need to modify it, you'll need to edit the `~/.bashrc` and go to the bottom of it. 
+
+To do so you can easily use: `sudo nano ~/.bashrc`, when you're done, use **CTRL X** and type **Y**.
 
 Another consideration is that, you might as well open `~/.bashrc` and add a new alias at the bottom yourself; just remember that it won't be active until reboot. If you need it right away cos you cannot reboot, after appending it. Also use the command: `alias [name-of-the-alias]='[commands-you-want-to-wrap-in-an-alias]'`
 
