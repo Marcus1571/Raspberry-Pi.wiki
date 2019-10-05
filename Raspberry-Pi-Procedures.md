@@ -115,7 +115,7 @@ Another consideration is that, you might as well open `~/.bashrc` and add a new 
 ### Global Status
 
 `
-alias status='echo && cat /proc/version && echo && uptime && echo && sudo systemctl status openvpn && echo && pihole status && echo && sudo systemctl status deluged && echo && sudo systemctl status deluge-web && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l && echo && lsusb'
+alias status='echo && cat /proc/version && echo && uptime && echo && sudo systemctl status openvpn && echo && pihole status && echo && sudo systemctl status deluged && echo && ipfs id && echo && vcgencmd measure_temp && echo && vcgencmd get_mem arm && echo && vcgencmd get_mem gpu && echo && hostname -I && echo && dig +short myip.opendns.com @resolver1.opendns.com && echo && free -h && echo && df -h --output=source,fstype,size,used,avail,pcent,target -x tmpfs -x devtmpfs && echo && sudo parted -l && echo && lsusb'
 `
 
 ### Total Update
