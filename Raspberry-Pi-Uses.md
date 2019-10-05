@@ -153,6 +153,8 @@ WantedBy=multi-user.target
 
 The entire procedure can be found more in details here: https://pimylifeup.com/raspberry-pi-deluge/
 
+https://forum.deluge-torrent.org/viewtopic.php?f=7&t=48629&hilit=mount#p225413
+
 ***
 
 ## Pi-hole
