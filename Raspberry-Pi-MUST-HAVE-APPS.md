@@ -11,27 +11,15 @@ https://itsfoss.com/apt-vs-apt-get-difference/
 ## iStat Server
 https://bjango.com/istatserver/
 
-Required packages:
+### Required packages:
 
-`sudo apt install g++`
+`sudo apt install g++ autoconf libxml2-dev libssl-dev libsqlite3-dev`
 
-`sudo apt install autoconf`
+### Optional packages:
 
-`sudo apt install libxml2-dev`
+`sudo apt install libsensors4-dev libavahi-common-dev libavahi-client-dev`
 
-`sudo apt install libssl-dev`
-
-`sudo apt install libsqlite3-dev`
-
-Optional packages:
-
-`sudo apt install libsensors4-dev`
-
-`sudo apt install libavahi-common-dev`
-
-`sudo apt install libavahi-client-dev`
-
-Run:
+### Run:
 
 `sudo istatserver -d`
 
