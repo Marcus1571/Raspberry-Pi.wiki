@@ -97,6 +97,55 @@ https://kwilson.io/blog/format-a-linux-disk-as-ext4-from-the-command-line/#comme
 
 ***
 
+## Adding an entry to _fstab_ AKA How to ensure your NTFS external drive loads at boot and not right after boot
+
+In case you have not done this, you need to create the folder where the partition will mount. Now keep in mind that usually the mounting happens on the first connection and the folder should take the name of the _label_ of the drive. So if your drive's label is, for example, _DeepStore_ then the mounting path should be (assuming you remained with the user _pi_) `/media/pi/DeepStore`
+
+So if this is the case we shouldn't need to create the folder, but, in any case here is the command (keep in mind that Linux is **always** case sensitive):
+
+`sudo mkdir /media/pi/DeepStore`
+
+In addition, I would make the user the owner and give him the right to read/write:
+
+`sudo chown pi:pi /media/pi/DeepStore`
+
+`sudo chmod +rw /media/pi/DeepStore`
+
+Now the `fstab` entry:
+
+Install `libblkid1` to see device-specific information: `sudo apt install libblkid1`
+
+Enter sudo `blkid` and look for the stick. The output could be:
+
+```
+/dev/sda1: PARTLABEL="Microsoft reserved partition" PARTUUID="725e7bf0-99d2-4c9a-b35f-2e32ed4510e9"
+/dev/sda2: LABEL="DeepStore" UUID="0C52A4EE52A4DDA8" TYPE="ntfs" PARTLABEL="Basic data partition" PARTUUID="f551f22f-f598-4173-b0d3-e28147164b42"
+/dev/mmcblk0: PTUUID="21b8b26b" PTTYPE="dos"
+/dev/mmcblk0p1: LABEL_FATBOOT="RECOVERY" LABEL="RECOVERY" UUID="0805-2243" TYPE="vfat" PARTUUID="21b8b26b-01"
+/dev/mmcblk0p5: LABEL="SETTINGS" UUID="a075888c-f7e4-496a-b6d3-eb72c46823fc" TYPE="ext4" PARTUUID="21b8b26b-05"
+/dev/mmcblk0p6: LABEL_FATBOOT="boot" LABEL="boot" UUID="5215-D642" TYPE="vfat" PARTUUID="21b8b26b-06"
+/dev/mmcblk0p7: LABEL="root" UUID="26313856-93f2-4e61-bf66-687347fb2fcd" TYPE="ext4" PARTUUID="21b8b26b-07"
+```
+
+Notice that we need to focus on the UUID of the disk, so in the above example it is **0C52A4EE52A4DDA8**
+
+Then we create the `fstab` entry: `sudo nano /etc/fstab` and append the line:
+
+```
+UUID=0C52A4EE52A4DDA8     /media/Data   auto    rw,user,auto    0    0
+
+```
+
+(and afterward give an empty new line to avoid warnings).
+
+If now you want to mount the partition type this in the terminal:
+
+`mount /media/pi/DeepStore`
+
+However, because of the entry `auto` it should be mounted automatically on next boot.
+
+***
+
 ## Alias I like
 
 To add an alias the command is simple: `alias [name-of-the-alias]='[commands-you-want-to-wrap-in-an-alias]'`
