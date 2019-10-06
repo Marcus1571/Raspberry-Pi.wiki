@@ -82,6 +82,10 @@ or
 
 ### Deluge Torrent Client
 
+If, like me you are using an external drive, even more if it is an NTFS drive that relies on fuse and ntfg-3g, then you should first complete this procedure:
+
+https://github.com/Marcus1571/Raspberry-Pi/wiki/Raspberry-Pi-Procedures#adding-an-entry-to-fstab-aka-how-to-ensure-your-ntfs-external-drive-loads-at-boot-and-not-right-after-boot
+
 `sudo apt install deluged deluge-web deluge-console python-mako libtorrent-rasterbar-dbg python-attr-doc python-beaker python-mako-doc python-twisted-bin-dbg python-glade2 python-pampy python-wxgtk3.0`
 
 `deluged`
