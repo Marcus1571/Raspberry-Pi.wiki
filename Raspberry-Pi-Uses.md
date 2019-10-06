@@ -116,11 +116,25 @@ Before we do that we need to get the mount string for your external drive:
 Here is what shows on mine:
 
 ```
-UNIT                          LOAD   ACTIVE SUB     DESCRIPTION                                                                                                                         -.mount                       loaded active mounted /                                                                                                                                   boot.mount                    loaded active mounted /boot                                                                                                                               dev-mqueue.mount              loaded active mounted POSIX Message Queue File System                                                                                                     media-pi-DeepStore.mount      loaded active mounted /media/pi/DeepStore                                                                                                                 proc-sys-fs-binfmt_misc.mount loaded active mounted Arbitrary Executable File Formats File System                                                                                       run-rpc_pipefs.mount          loaded active mounted RPC Pipe File System                                                                                                                run-user-1000-gvfs.mount      loaded active mounted /run/user/1000/gvfs                                                                                                                 run-user-1000.mount           loaded active mounted /run/user/1000                                                                                                                      run-user-999.mount            loaded active mounted /run/user/999                                                                                                                       sys-fs-fuse-connections.mount loaded active mounted FUSE Control File System                                                                                                            sys-kernel-config.mount       loaded active mounted Kernel Configuration File System                                                                                                    sys-kernel-debug.mount        loaded active mounted Kernel Debug File System                                                                                                                                                                                                                                                                                                    LOAD   = Reflects whether the unit definition was properly loaded.
+UNIT                          LOAD   ACTIVE SUB     DESCRIPTION
+-.mount                       loaded active mounted /
+boot.mount                    loaded active mounted /boot
+dev-mqueue.mount              loaded active mounted POSIX Message Queue File System
+media-pi-DeepStore.mount      loaded active mounted /media/pi/DeepStore
+proc-sys-fs-binfmt_misc.mount loaded active mounted Arbitrary Executable File Formats File System
+run-rpc_pipefs.mount          loaded active mounted RPC Pipe File System
+run-user-1000-gvfs.mount      loaded active mounted /run/user/1000/gvfs
+run-user-1000.mount           loaded active mounted /run/user/1000
+run-user-999.mount            loaded active mounted /run/user/999
+sys-fs-fuse-connections.mount loaded active mounted FUSE Control File System
+sys-kernel-config.mount       loaded active mounted Kernel Configuration File System
+sys-kernel-debug.mount        loaded active mounted Kernel Debug File System
+LOAD   = Reflects whether the unit definition was properly loaded.
 ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
 SUB    = The low-level unit activation state, values depend on unit type.
 
-12 loaded units listed. Pass --all to see loaded but inactive units, too.                                                                                                               To show all installed unit files use 'systemctl list-unit-files'.
+12 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
 ```
 
 in this case the string is: `media-pi-DeepStore.mount`
@@ -133,7 +147,11 @@ Now we create the service:
 [Unit]
 Description=Deluge Daemon
 
-# After=network-online.target                                                                                                                                                           After=network-online.target media-pi-DeepStore.mount                                                                                                                                    Requires=media-pi-DeepStore.mount                                                                                                                                                       # Stops deluged if mount points disconnect                                                                                                                                              BindsTo=media-pi-DeepStore.mount
+# After=network-online.target
+After=network-online.target media-pi-DeepStore.mount
+Requires=media-pi-DeepStore.mount
+# Stops deluged if mount points disconnect
+BindsTo=media-pi-DeepStore.mount
 
 [Service]
 Type=simple
