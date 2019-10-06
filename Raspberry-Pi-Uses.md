@@ -82,9 +82,7 @@ or
 
 ### Deluge Torrent Client
 
-If, like me you are using an external drive, even more if it is an NTFS drive that relies on fuse and ntfg-3g, then you should first complete this procedure:
-
-https://github.com/Marcus1571/Raspberry-Pi/wiki/Raspberry-Pi-Procedures#adding-an-entry-to-fstab-aka-how-to-ensure-your-ntfs-external-drive-loads-at-boot-and-not-right-after-boot
+If, like me you are using an external drive, even more if it is an NTFS drive that relies on `fuse` and `ntfg-3g`, then you should first complete [this procedure](https://github.com/Marcus1571/Raspberry-Pi/wiki/Raspberry-Pi-Procedures#adding-an-entry-to-fstab-aka-how-to-ensure-your-ntfs-external-drive-loads-at-boot-and-not-right-after-boot):
 
 `sudo apt install deluged deluge-web deluge-console python-mako libtorrent-rasterbar-dbg python-attr-doc python-beaker python-mako-doc python-twisted-bin-dbg python-glade2 python-pampy python-wxgtk3.0`
 
@@ -107,14 +105,35 @@ Run the web interface:
 
 `http://<IPADDRESS>:8112`
 
-The web interface password by default is “deluge“
+The web interface password by default is `deluge`, you should change it right away to what you prefer.
+
+Let's now create the service that we'll make start at boot via `systemd`. Keep in mind that I modified the standard one with instructions to link the loading to the presence of an external drive that in [this procedure](https://github.com/Marcus1571/Raspberry-Pi/wiki/Raspberry-Pi-Procedures#adding-an-entry-to-fstab-aka-how-to-ensure-your-ntfs-external-drive-loads-at-boot-and-not-right-after-boot) we ensure goes mounted right at the boot and therefore before this service.
+
+Before we do that we need to get the mount string for your external drive:
+
+`sudo systemctl -t mount`
+
+Here is what shows on mine:
+
+```
+UNIT                          LOAD   ACTIVE SUB     DESCRIPTION                                                                                                                         -.mount                       loaded active mounted /                                                                                                                                   boot.mount                    loaded active mounted /boot                                                                                                                               dev-mqueue.mount              loaded active mounted POSIX Message Queue File System                                                                                                     media-pi-DeepStore.mount      loaded active mounted /media/pi/DeepStore                                                                                                                 proc-sys-fs-binfmt_misc.mount loaded active mounted Arbitrary Executable File Formats File System                                                                                       run-rpc_pipefs.mount          loaded active mounted RPC Pipe File System                                                                                                                run-user-1000-gvfs.mount      loaded active mounted /run/user/1000/gvfs                                                                                                                 run-user-1000.mount           loaded active mounted /run/user/1000                                                                                                                      run-user-999.mount            loaded active mounted /run/user/999                                                                                                                       sys-fs-fuse-connections.mount loaded active mounted FUSE Control File System                                                                                                            sys-kernel-config.mount       loaded active mounted Kernel Configuration File System                                                                                                    sys-kernel-debug.mount        loaded active mounted Kernel Debug File System                                                                                                                                                                                                                                                                                                    LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+12 loaded units listed. Pass --all to see loaded but inactive units, too.                                                                                                               To show all installed unit files use 'systemctl list-unit-files'.
+```
+
+in this case the string is: `media-pi-DeepStore.mount`
+
+Now we create the service:
 
 `sudo nano /etc/systemd/system/deluged.service`
 
 ```
 [Unit]
 Description=Deluge Daemon
-After=network-online.target
+
+# After=network-online.target                                                                                                                                                           After=network-online.target media-pi-DeepStore.mount                                                                                                                                    Requires=media-pi-DeepStore.mount                                                                                                                                                       # Stops deluged if mount points disconnect                                                                                                                                              BindsTo=media-pi-DeepStore.mount
 
 [Service]
 Type=simple
@@ -123,15 +142,22 @@ Group=pi
 UMask=007
 ExecStart=/usr/bin/deluged -d
 Restart=on-failure
+# Time to wait before forcefully stopped.
 TimeoutStopSec=300
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target media-pi-DeepStore.mount 
 ```
 
-CTRL + X then Y followed by ENTER
+**CTRL + X** then **Y** followed by **ENTER**
+
+(if you want to know more about this and your needs are different, maybe you have multiple mount points, [check here](https://deluge.readthedocs.io/en/latest/how-to/systemd-service.html#conditionally-start-deluged-for-mount-points).
+
+Let's enable the service:
 
 `sudo systemctl enable deluged.service`
+
+Now let's proceed with the creation of the web daemon service:
 
 `sudo nano /etc/systemd/system/deluge-web.service`
 
@@ -153,11 +179,11 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
+and let's enable the service too:
+
 `sudo systemctl enable deluge-web.service`
 
 The entire procedure can be found more in details here: https://pimylifeup.com/raspberry-pi-deluge/
-
-https://forum.deluge-torrent.org/viewtopic.php?f=7&t=48629&hilit=mount#p225413
 
 ***
 
