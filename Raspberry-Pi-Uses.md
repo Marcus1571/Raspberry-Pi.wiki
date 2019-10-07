@@ -16,7 +16,7 @@ The list of commands to type in the terminal in succession to connect:
 10. Test the public IP address before connecting: `curl ifconfig.co`
 11. In this example we use a Spanish server with TCP: `sudo openvpn /etc/openvpn/ovpn_tcp/es79.nordvpn.com.tcp.ovpn`
 12. Open a new terminal window and test the public IP address now that you are connected: `curl ifconfig.co`
-13. To stop the VPN, go back to the first terminal window and press **CTRL + C**
+13. To stop the VPN, go back to the first terminal window and press **CTRL + C** (because we'll soon start it nor manually but via the service at boot)
 
 #### Setting up NordVPN to start as a service at the boot
 1. First, we will need to save our username and password in a file: `sudo nano /etc/openvpn/auth.txt`
