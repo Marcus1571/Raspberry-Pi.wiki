@@ -57,13 +57,6 @@ Add above it: `AUTOSTART="es79"`
 `sudo systemctl status openvpn`
 
 
-### PiVPN
-
-http://www.pivpn.io/
-
-https://www.comparitech.com/blog/vpn-privacy/raspberry-pi-vpn/
-
-
 ### Check public IP address via Bash
 
 `curl ifconfig.co`
@@ -75,10 +68,6 @@ or
 ***
 
 ## Torrents
-
-### Transmission Torrent Client
-
-`sudo apt install transmission`
 
 ### Deluge Torrent Client
 
