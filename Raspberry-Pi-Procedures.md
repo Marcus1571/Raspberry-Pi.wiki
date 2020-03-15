@@ -115,7 +115,7 @@ Now the `fstab` entry:
 
 Install `libblkid1` to see device-specific information: `sudo apt install libblkid1`
 
-Enter sudo `blkid` and look for the stick. The output could be:
+Enter `sudo blkid` and look for the stick. The output could be:
 
 ```
 /dev/sda1: PARTLABEL="Microsoft reserved partition" PARTUUID="725e7bf0-99d2-4c9a-b35f-2e32ed4510e9"
